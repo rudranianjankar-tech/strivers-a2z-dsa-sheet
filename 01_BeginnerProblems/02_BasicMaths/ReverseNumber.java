@@ -1,19 +1,31 @@
-public class ReverseNumber {
-    public static void main(String[] args) {
-        System.out.println(reverse(5647));
-    }
-    static int reverse(int x){
-       int reverse = 0; 
+public class ReverseNumber{
+       
+    public static int reverse(int n){
+        int rev = 0;
 
-       while(x!=0){
-        int digit = x%10;
-
-        if(reverse>Integer.MAX_VALUE/10||reverse<Integer.MIN_VALUE/10){
-            return 0;
+        while(n>0){
+            int digit = n%10;
+            rev = rev*10 + digit;
+            n = n/10;
         }
-        reverse = reverse * 10 + digit;
-        x =x/10;
-       }
-       return reverse;
+        return rev;
     }
+    public static void main(String[] args) {
+        System.out.println(reverse(1234));
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
