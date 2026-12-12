@@ -7,27 +7,24 @@ public class ArmstrongNumber02 {
    }
    
    static boolean isArmstrong(int num){
-      int original = num;
+     int original = num;
+     int count = String.valueOf(num).length();
+     int sum = 0;
 
-      //count no. of digits
-      int temp = num;
-      int digits =0;
+     while(num!=0){
+      int digit = num%10;
+      
+      int power = 1;
 
-      while(temp>0){
-        digits++;
-        temp /=10;
+      for(int i=1;i<=count;i++){
+        power = power*digit;
       }
 
-      //calculate the armstrong sum
-    int sum = 0;
-    temp =num;
-
-    while(temp>0){
-        int digit = temp%10;
-        sum+= (int) Math.pow(digit,digits);
-        temp /=10;
-    }
-    return sum == original;
+      sum = sum + power;
+      num=num/10;
+     }
+     return sum==original;
+    
 
    }
     
